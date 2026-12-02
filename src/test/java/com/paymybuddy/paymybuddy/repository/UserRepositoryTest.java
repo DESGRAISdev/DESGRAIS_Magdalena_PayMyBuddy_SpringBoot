@@ -19,23 +19,23 @@ class UserRepositoryTest {
     void findByEmail_retourneLUtilisateurEnregistre() {
         User user = new User();
         user.setUsername("Test");
-        user.setEmail("test@example.com");
+        user.setEmail("test@gmail.com");
         user.setPassword("hash");
         userRepository.save(user);
 
-        assertTrue(userRepository.findByEmail("test@example.com").isPresent());
-        assertFalse(userRepository.findByEmail("inconnu@example.com").isPresent());
+        assertTrue(userRepository.findByEmail("test@gmail.com").isPresent());
+        assertFalse(userRepository.findByEmail("inconnu@gmail.com").isPresent());
     }
 
     @Test
     void existsByEmail_retourneTrueSeulementPourUnEmailEnregistre() {
         User user = new User();
         user.setUsername("Test2");
-        user.setEmail("test2@example.com");
+        user.setEmail("test2@gmail.com");
         user.setPassword("hash");
         userRepository.save(user);
 
-        assertTrue(userRepository.existsByEmail("test2@example.com"));
-        assertFalse(userRepository.existsByEmail("inconnu@example.com"));
+        assertTrue(userRepository.existsByEmail("test2@gmail.com"));
+        assertFalse(userRepository.existsByEmail("inconnu@gmail.com"));
     }
 }

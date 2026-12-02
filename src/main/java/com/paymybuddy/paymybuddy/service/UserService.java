@@ -44,4 +44,9 @@ public class UserService {
         }
         user.getConnections().add(friend);
     }
+    @Transactional(readOnly = true)
+    public User getByEmail(String email) {
+        return userRepository.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("Utilisateur introuvable."));
+    }
 }

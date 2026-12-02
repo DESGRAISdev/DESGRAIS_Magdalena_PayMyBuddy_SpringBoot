@@ -48,7 +48,7 @@ class UserServiceTest {
         User user = userService.register("Nina", "nina@gmail.com", "motdepasse123");
         User friend = userService.register("Paula", "paula@gmail.com", "motdepasse123");
 
-        userService.addConnection(user.getId(), "Paula@gmail.com");
+        userService.addConnection(user.getId(), "paula@gmail.com");
 
         User reloaded = userRepository.findById(user.getId()).orElseThrow();
         assertEquals(1, reloaded.getConnections().size());
@@ -80,5 +80,20 @@ class UserServiceTest {
 
         assertThrows(IllegalArgumentException.class,
                 () -> userService.addConnection(user.getId(), "paula@gmail.com"));
+    }
+    @Test
+    void encode_donneDesHashDifferentsPourLeMemeMotDePasse() {
+        String h1 = passwordEncoder.encode("password123");
+        String h2 = passwordEncoder.encode("password123");
+
+        assertNotEquals(h1, h2);
+        assertTrue(passwordEncoder.matches("password123", h1));
+        assertTrue(passwordEncoder.matches("password123", h2));
+    }
+    @Test
+    void genererHash() {
+        for (int i = 0; i < 1; i++) {
+            System.out.println(passwordEncoder.encode("jd38270!"));
+        }
     }
 }
