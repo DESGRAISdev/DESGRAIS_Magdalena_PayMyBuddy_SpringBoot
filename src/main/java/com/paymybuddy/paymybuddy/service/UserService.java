@@ -56,4 +56,24 @@ public class UserService {
     public List<User> getConnections(String email) {
         return new ArrayList<>(getByEmail(email).getConnections());
     }
+
+    @Transactional
+    public User updateProfile(String currentEmail, String newUsername,
+                              String newEmail, String newPassword) {
+        User user = userRepository.findByEmail(currentEmail)
+                .orElseThrow(() -> new IllegalArgumentException("Utilisateur introuvable."));
+
+        if (newEmail == null || newEmail.isBlank()) {
+            throw new IllegalArgumentException("L'adresse e-mail est obligatoire.");
+        }
+        if (!newEmail.equalsIgnoreCase(currentEmail) && userRepository.existsByEmail(newEmail)) {
+            throw new IllegalArgumentException("Cette adresse e-mail est déjà utilisée.");
+        }
+        user.setUsername(newUsername);
+        user.setEmail(newEmail);
+        if (newPassword != null && !newPassword.isBlank()) {
+            user.setPassword(passwordEncoder.encode(newPassword));
+        }
+        return userRepository.save(user);
+    }
 }

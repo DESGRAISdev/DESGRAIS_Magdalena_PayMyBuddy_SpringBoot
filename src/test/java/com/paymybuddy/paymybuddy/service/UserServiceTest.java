@@ -2,6 +2,7 @@ package com.paymybuddy.paymybuddy.service;
 
 import com.paymybuddy.paymybuddy.model.User;
 import com.paymybuddy.paymybuddy.repository.UserRepository;
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -81,6 +82,7 @@ class UserServiceTest {
         assertThrows(IllegalArgumentException.class,
                 () -> userService.addConnection(user.getId(), "paula@gmail.com"));
     }
+
     @Test
     void encode_donneDesHashDifferentsPourLeMemeMotDePasse() {
         String h1 = passwordEncoder.encode("password123");
@@ -91,5 +93,69 @@ class UserServiceTest {
         assertTrue(passwordEncoder.matches("password123", h2));
     }
 
+    @Autowired
+    private EntityManager entityManager;
+
+    @Test
+    void updateProfile_modifieLeNom() {
+        userService.register("Nina", "nina@gmail.com", "motdepasse123");
+
+        userService.updateProfile("nina@gmail.com", "Nono", "nina@gmail.com", "");
+
+        entityManager.flush();
+        entityManager.clear();
+
+        User reloaded = userRepository.findByEmail("nina@gmail.com").orElseThrow();
+        assertEquals("Nono", reloaded.getUsername());
+        assertEquals("nina@gmail.com", reloaded.getEmail());
+        assertTrue(passwordEncoder.matches("motdepasse123", reloaded.getPassword()));
+
     }
+
+    @Test
+    void updateProfile_modifieLEmail() {
+        userService.register("Nina", "nina@gmail.com", "motdepasse123");
+
+        userService.updateProfile("nina@gmail.com", "Nina", "nono@gmail.com", "");
+
+        entityManager.flush();
+        entityManager.clear();
+
+        User reloaded = userRepository.findByEmail("nono@gmail.com").orElseThrow();
+        assertEquals("Nina", reloaded.getUsername());
+        assertEquals("nono@gmail.com", reloaded.getEmail());
+        assertTrue(passwordEncoder.matches("motdepasse123", reloaded.getPassword()));
+        assertFalse(userRepository.existsByEmail("nina@gmail.com"));
+    }
+    @Test
+    void updateProfile_emailDejaUtilise() {
+        User user = userService.register("Nina", "nina@gmail.com", "motdepasse123");
+        User friend = userService.register("Paula", "paula@gmail.com", "motdepasse123");
+
+                IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> userService.updateProfile("nina@gmail.com","Nina","paula@gmail.com",""));
+
+        assertEquals("Cette adresse e-mail est déjà utilisée.", exception.getMessage());
+
+        entityManager.flush();
+        entityManager.clear();
+
+        assertTrue(userRepository.existsByEmail("nina@gmail.com"));
+    }
+    @Test
+    void updateProfile_modifieLeMotDePasse() {
+        userService.register("Nina", "nina@gmail.com", "motdepasse123");
+
+        userService.updateProfile("nina@gmail.com", "Nina", "nina@gmail.com", "nouveau456");
+
+        entityManager.flush();
+        entityManager.clear();
+
+        User reloaded = userRepository.findByEmail("nina@gmail.com").orElseThrow();
+        assertTrue(passwordEncoder.matches("nouveau456", reloaded.getPassword()));
+        assertFalse(passwordEncoder.matches("motdepasse123", reloaded.getPassword()));
+        assertNotEquals("nouveau456", reloaded.getPassword());
+    }
+}
 
