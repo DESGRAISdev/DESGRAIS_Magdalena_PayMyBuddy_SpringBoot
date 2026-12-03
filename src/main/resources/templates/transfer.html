@@ -36,18 +36,38 @@
         <button type="submit">Payer</button>
     </form>
 
-    <h2>Mes transactions</h2>
-    <table>
+    <h2>Transactions envoyées</h2>
+    <p th:if="${#lists.isEmpty(sentTransactions)}">Aucune transaction envoyée.</p>
+    <table th:unless="${#lists.isEmpty(sentTransactions)}">
         <thead>
         <tr>
-            <th scope="col">Relation</th>
+            <th scope="col">Destinataire</th>
             <th scope="col">Description</th>
             <th scope="col">Montant</th>
         </tr>
         </thead>
         <tbody>
-        <tr th:each="t : ${transactions}">
+        <tr th:each="t : ${sentTransactions}">
             <td th:text="${t.receiver.username}"></td>
+            <td th:text="${#strings.isEmpty(t.description)} ? '-' : ${t.description}"></td>
+            <td th:text="${t.amount} + ' €'"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h2>Transactions reçues</h2>
+    <p th:if="${#lists.isEmpty(receivedTransactions)}">Aucune transaction reçue.</p>
+    <table th:unless="${#lists.isEmpty(receivedTransactions)}">
+        <thead>
+        <tr>
+            <th scope="col">Expéditeur</th>
+            <th scope="col">Description</th>
+            <th scope="col">Montant</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="t : ${receivedTransactions}">
+            <td th:text="${t.sender.username}"></td>
             <td th:text="${#strings.isEmpty(t.description)} ? '-' : ${t.description}"></td>
             <td th:text="${t.amount} + ' €'"></td>
         </tr>

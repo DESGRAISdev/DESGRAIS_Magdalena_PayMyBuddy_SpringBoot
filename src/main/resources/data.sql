@@ -1,3 +1,7 @@
+-- Jeu de données de test.
+-- Mot de passe des trois comptes : password123
+-- (un hash BCrypt distinct est stocké pour chaque compte)
+
 USE pay_my_buddy;
 SET FOREIGN_KEY_CHECKS = 0;
 TRUNCATE TABLE transaction;

@@ -63,4 +63,31 @@ class TransactionRepositoryTest {
 
         assertTrue(transactionRepository.findBySenderOrderByIdDesc(user).isEmpty());
     }
+    @Test
+    void findByReceiverOrderByIdDesc_retourneLesTransactionsRecues () {
+        User sender = creerUtilisateur("Expediteur", "expediteur@gmail.com");
+        User receiver = creerUtilisateur("Destinataire", "destinataire@gmail.com");
+
+        Transaction t1 = new Transaction();
+        t1.setSender(sender);
+        t1.setReceiver(receiver);
+        t1.setDescription("Restaurant");
+        t1.setAmount(new BigDecimal("10.50"));
+        transactionRepository.save(t1);
+
+        Transaction t2 = new Transaction();
+        t2.setSender(sender);
+        t2.setReceiver(receiver);
+        t2.setDescription("Cinéma");
+        t2.setAmount(new BigDecimal("8.00"));
+        transactionRepository.save(t2);
+
+        List<Transaction> resultat = transactionRepository.findByReceiverOrderByIdDesc(receiver);
+
+        assertEquals(2,resultat.size());
+        assertEquals("Cinéma",resultat.getFirst().getDescription());
+        assertEquals("Restaurant",resultat.getLast().getDescription());
+        assertTrue(transactionRepository.findByReceiverOrderByIdDesc(sender).isEmpty());
+
+    }
 }

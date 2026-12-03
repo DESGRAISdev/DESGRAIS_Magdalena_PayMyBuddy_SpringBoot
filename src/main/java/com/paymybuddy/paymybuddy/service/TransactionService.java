@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.List;
 
 @Service
 public class TransactionService {
@@ -47,5 +48,17 @@ public class TransactionService {
         transaction.setDescription(description);
         transaction.setAmount(amount.setScale(2, RoundingMode.HALF_UP));
         return transactionRepository.save(transaction);
+    }
+    @Transactional(readOnly = true)
+    public List<Transaction> getSentTransactions(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("Utilisateur introuvable."));
+        return transactionRepository.findBySenderOrderByIdDesc(user);
+    }
+    @Transactional(readOnly = true)
+    public List<Transaction> getReceivedTransactions(String email) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("Utilisateur introuvable."));
+        return transactionRepository.findByReceiverOrderByIdDesc(user);
     }
 }

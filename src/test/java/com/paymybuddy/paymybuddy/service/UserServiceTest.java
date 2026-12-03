@@ -90,10 +90,6 @@ class UserServiceTest {
         assertTrue(passwordEncoder.matches("password123", h1));
         assertTrue(passwordEncoder.matches("password123", h2));
     }
-    @Test
-    void genererHash() {
-        for (int i = 0; i < 1; i++) {
-            System.out.println(passwordEncoder.encode("jd38270!"));
-        }
+
     }
-}
+
