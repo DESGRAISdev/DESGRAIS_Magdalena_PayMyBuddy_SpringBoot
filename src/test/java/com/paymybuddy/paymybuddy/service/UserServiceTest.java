@@ -100,7 +100,7 @@ class UserServiceTest {
     void updateProfile_modifieLeNom() {
         userService.register("Nina", "nina@gmail.com", "motdepasse123");
 
-        userService.updateProfile("nina@gmail.com", "Nono", "nina@gmail.com", "");
+        userService.updateProfile("nina@gmail.com", "Nono", "nina@gmail.com");
 
         entityManager.flush();
         entityManager.clear();
@@ -116,7 +116,7 @@ class UserServiceTest {
     void updateProfile_modifieLEmail() {
         userService.register("Nina", "nina@gmail.com", "motdepasse123");
 
-        userService.updateProfile("nina@gmail.com", "Nina", "nono@gmail.com", "");
+        userService.updateProfile("nina@gmail.com", "Nina", "nono@gmail.com");
 
         entityManager.flush();
         entityManager.clear();
@@ -127,14 +127,15 @@ class UserServiceTest {
         assertTrue(passwordEncoder.matches("motdepasse123", reloaded.getPassword()));
         assertFalse(userRepository.existsByEmail("nina@gmail.com"));
     }
+
     @Test
     void updateProfile_emailDejaUtilise() {
         User user = userService.register("Nina", "nina@gmail.com", "motdepasse123");
         User friend = userService.register("Paula", "paula@gmail.com", "motdepasse123");
 
-                IllegalArgumentException exception = assertThrows(
+        IllegalArgumentException exception = assertThrows(
                 IllegalArgumentException.class,
-                () -> userService.updateProfile("nina@gmail.com","Nina","paula@gmail.com",""));
+                () -> userService.updateProfile("nina@gmail.com", "Nina", "paula@gmail.com"));
 
         assertEquals("Cette adresse e-mail est déjà utilisée.", exception.getMessage());
 
@@ -143,11 +144,12 @@ class UserServiceTest {
 
         assertTrue(userRepository.existsByEmail("nina@gmail.com"));
     }
+
     @Test
-    void updateProfile_modifieLeMotDePasse() {
+    void changePassword_modifieLeMotDePasse() {
         userService.register("Nina", "nina@gmail.com", "motdepasse123");
 
-        userService.updateProfile("nina@gmail.com", "Nina", "nina@gmail.com", "nouveau456");
+        userService.changePassword("nina@gmail.com", "motdepasse123", "nouveau456", "nouveau456");
 
         entityManager.flush();
         entityManager.clear();
@@ -156,6 +158,62 @@ class UserServiceTest {
         assertTrue(passwordEncoder.matches("nouveau456", reloaded.getPassword()));
         assertFalse(passwordEncoder.matches("motdepasse123", reloaded.getPassword()));
         assertNotEquals("nouveau456", reloaded.getPassword());
+    }
+
+    @Test
+    void changePassword_mauvaisMotDePasseActuel() {
+        userService.register("Nina", "nina@gmail.com", "motdepasse123");
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> userService.changePassword("nina@gmail.com", "motdepasse126", "nouveau456", "nouveau456"));
+
+        assertEquals("Le mot de passe actuel est incorrect.", exception.getMessage());
+        entityManager.flush();
+        entityManager.clear();
+
+        User reloaded = userRepository.findByEmail("nina@gmail.com").orElseThrow();
+        assertTrue(passwordEncoder.matches("motdepasse123", reloaded.getPassword()));
+    }
+
+    @Test
+    void changePassword_incoherenceNouveauMotDePasse() {
+        userService.register("Nina", "nina@gmail.com", "motdepasse123");
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> userService.changePassword("nina@gmail.com", "motdepasse123", "nouveau456", "nouveau"));
+
+        assertEquals("Les deux nouveaux mots de passe ne correspondent pas.", exception.getMessage());
+        entityManager.flush();
+        entityManager.clear();
+
+        User reloaded = userRepository.findByEmail("nina@gmail.com").orElseThrow();
+        assertTrue(passwordEncoder.matches("motdepasse123", reloaded.getPassword()));
+    }
+
+    @Test
+    void changePassword_nouveauMotDePasseVide() {
+        userService.register("Nina", "nina@gmail.com", "motdepasse123");
+
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> userService.changePassword("nina@gmail.com", "motdepasse123", "", ""));
+
+        assertEquals("Le nouveau mot de passe est obligatoire.", exception.getMessage());
+        entityManager.flush();
+        entityManager.clear();
+
+        User reloaded = userRepository.findByEmail("nina@gmail.com").orElseThrow();
+        assertTrue(passwordEncoder.matches("motdepasse123", reloaded.getPassword()));
+    }
+    @Test
+    void changePassword_refuseUnUtilisateurInconnu() {
+        IllegalArgumentException exception = assertThrows(
+                IllegalArgumentException.class,
+                () -> userService.changePassword("inconnu@gmail.com", "motdepasse123", "nouveau456", "nouveau456"));
+
+        assertEquals("Utilisateur introuvable.", exception.getMessage());
     }
 }
 

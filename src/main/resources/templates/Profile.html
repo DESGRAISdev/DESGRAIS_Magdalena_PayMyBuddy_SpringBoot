@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Profil - Pay My Buddy</title>
+</head>
+<body>
+<header>
+    <nav aria-label="Navigation principale">
+        <span>Pay My Buddy</span>
+        <a th:href="@{/transfer}">Transférer</a>
+        <a th:href="@{/profile}" aria-current="page">Profil</a>
+        <a th:href="@{/connections}">Ajouter relation</a>
+        <form th:action="@{/logout}" method="post" style="display:inline">
+            <button type="submit">Se déconnecter</button>
+        </form>
+    </nav>
+</header>
+<main>
+    <h1>Mon profil</h1>
+    <p th:if="${success}" th:text="${success}" role="status"></p>
+    <p th:if="${error}" th:text="${error}" role="alert"></p>
+
+    <form th:action="@{/profile}" method="post">
+        <label for="username">Nom d'utilisateur</label>
+        <input id="username" name="username" type="text" maxlength="100" th:value="${username}">
+
+        <label for="email">Adresse e-mail</label>
+        <input id="email" name="email" type="email" maxlength="100" required th:value="${email}">
+
+        <button type="submit">Modifier</button>
+    </form>
+
+    <p><a th:href="@{/profile/password}">Modifier mon mot de passe</a></p>
+</main>
+</body>
+</html>

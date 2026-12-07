@@ -58,8 +58,7 @@ public class UserService {
     }
 
     @Transactional
-    public User updateProfile(String currentEmail, String newUsername,
-                              String newEmail, String newPassword) {
+    public User updateProfile(String currentEmail, String newUsername, String newEmail) {
         User user = userRepository.findByEmail(currentEmail)
                 .orElseThrow(() -> new IllegalArgumentException("Utilisateur introuvable."));
 
@@ -71,9 +70,24 @@ public class UserService {
         }
         user.setUsername(newUsername);
         user.setEmail(newEmail);
-        if (newPassword != null && !newPassword.isBlank()) {
-            user.setPassword(passwordEncoder.encode(newPassword));
-        }
         return userRepository.save(user);
+    }
+
+    @Transactional
+    public void changePassword(String email, String oldPassword,
+                               String newPassword, String confirmPassword) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("Utilisateur introuvable."));
+
+        if (oldPassword == null || !passwordEncoder.matches(oldPassword, user.getPassword())) {
+            throw new IllegalArgumentException("Le mot de passe actuel est incorrect.");
+        }
+        if (newPassword == null || newPassword.isBlank()) {
+            throw new IllegalArgumentException("Le nouveau mot de passe est obligatoire.");
+        }
+        if (!newPassword.equals(confirmPassword)) {
+            throw new IllegalArgumentException("Les deux nouveaux mots de passe ne correspondent pas.");
+        }
+        user.setPassword(passwordEncoder.encode(newPassword));
     }
 }
