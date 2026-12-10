@@ -2,7 +2,9 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Transférer - Pay My Buddy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <header>
@@ -20,19 +22,22 @@
     <h1>Transférer de l'argent</h1>
     <p th:if="${error}" th:text="${error}" role="alert"></p>
 
-    <form th:action="@{/transfer}" method="post">
-        <label for="receiverId">Relation</label>
-        <select id="receiverId" name="receiverId" required>
-            <option value="">Sélectionner une relation</option>
-            <option th:each="c : ${connections}" th:value="${c.id}" th:text="${c.username}"></option>
-        </select>
-
-        <label for="description">Description</label>
-        <input id="description" name="description" type="text" maxlength="200">
-
-        <label for="amount">Montant (€)</label>
-        <input id="amount" name="amount" type="number" step="0.01" min="0.01" required>
-
+    <form class="formulaire-ligne" th:action="@{/transfer}" method="post">
+        <div class="champ">
+            <label for="receiverId">Relation</label>
+            <select id="receiverId" name="receiverId" required>
+                <option value="">Sélectionner une relation</option>
+                <option th:each="c : ${connections}" th:value="${c.id}" th:text="${c.username}"></option>
+            </select>
+        </div>
+        <div class="champ">
+            <label for="description">Description</label>
+            <input id="description" name="description" type="text" maxlength="200">
+        </div>
+        <div class="champ">
+            <label for="amount">Montant (€)</label>
+            <input id="amount" name="amount" type="number" step="0.01" min="0.01" required>
+        </div>
         <button type="submit">Payer</button>
     </form>
 

@@ -2,11 +2,13 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Connexion - Pay My Buddy</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<body>
+<body class="auth">
 <main>
-    <h1>Pay My Buddy</h1>
+    <h1 class="marque">Pay My Buddy</h1>
     <p th:if="${param.error}" role="alert">E-mail ou mot de passe incorrect.</p>
     <p th:if="${param.emailChanged}" role="status">Votre adresse e-mail a été modifiée. Reconnectez-vous avec la nouvelle adresse.</p>
     <p th:if="${param.passwordChanged}" role="status">Votre mot de passe a été modifié. Reconnectez-vous avec le nouveau.</p>

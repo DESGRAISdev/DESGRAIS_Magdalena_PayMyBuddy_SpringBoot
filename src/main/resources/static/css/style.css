@@ -1,0 +1,242 @@
+:root {
+    --couleur-texte: #1a1a1a;
+    --couleur-fond: #ffffff;
+    --couleur-principale: #1565c0;
+    --couleur-accent: #f5a01a;
+    --couleur-bordure: #cfcfcf;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--couleur-texte);
+    background: var(--couleur-fond);
+    margin: 0;
+    line-height: 1.5;
+}
+
+main {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 1rem;
+}
+nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem;
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+nav span {
+    font-weight: bold;
+    margin-right: auto;
+}
+
+nav a {
+    color: var(--couleur-texte);
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    text-decoration: underline;
+}
+
+nav a[aria-current="page"] {
+    color: var(--couleur-principale);
+    font-weight: bold;
+}
+:root {
+    --couleur-champ: #767676;
+}
+
+main form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    max-width: 24rem;
+}
+
+label {
+    font-weight: bold;
+}
+
+input,
+select {
+    padding: 0.6rem;
+    border: 1px solid var(--couleur-champ);
+    border-radius: 0.25rem;
+    font-size: 1rem;
+}
+
+button {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 0.25rem;
+    background: var(--couleur-principale);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0d47a1;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--couleur-principale);
+    outline-offset: 2px;
+}
+
+nav button {
+    background: none;
+    color: var(--couleur-texte);
+    padding: 0;
+    font-weight: normal;
+}
+
+nav button:hover,
+nav button:focus-visible {
+    background: none;
+    text-decoration: underline;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+}
+
+th,
+td {
+    padding: 0.6rem;
+    text-align: left;
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+th {
+    background: #f2f2f2;
+}
+
+th:last-child,
+td:last-child {
+    text-align: right;
+}
+
+[role="alert"],
+[role="status"] {
+    max-width: 40rem;
+    margin: 1rem 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.25rem;
+    border-left: 5px solid;
+}
+
+[role="alert"] {
+    background: #fdecea;
+    color: #8a1c1c;
+    border-color: #8a1c1c;
+}
+
+[role="status"] {
+    background: #e8f5e9;
+    color: #1b5e20;
+    border-color: #1b5e20;
+}
+.bouton-accent {
+    background: var(--couleur-accent);
+    color: var(--couleur-texte);
+}
+
+.bouton-accent:hover {
+    background: #e08e0b;
+}
+
+.lien-bouton {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border: 2px solid var(--couleur-principale);
+    border-radius: 0.25rem;
+    color: var(--couleur-principale);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.lien-bouton:hover {
+    background: var(--couleur-principale);
+    color: #ffffff;
+}
+
+.formulaire-ligne {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+    max-width: none;
+}
+
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+body.auth {
+    background: #f4f4f4;
+}
+
+body.auth main {
+    max-width: 22rem;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: var(--couleur-fond);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 0.5rem;
+    text-align: center;
+}
+
+body.auth main form {
+    max-width: none;
+    text-align: left;
+}
+
+body.auth main form button {
+    align-self: center;
+    margin-top: 1rem;
+}
+
+.marque {
+    display: inline-block;
+    margin: 0 0 1.5rem;
+    padding: 0.4rem 1rem;
+    background: var(--couleur-accent);
+    color: var(--couleur-texte);
+    border-radius: 0.25rem;
+    font-size: 1.1rem;
+}
+
+
+@media (max-width: 40rem) {
+    nav {
+        flex-wrap: wrap;
+        gap: 0.75rem 1rem;
+    }
+
+    nav span {
+        flex-basis: 100%;
+        margin-right: 0;
+    }
+
+    .formulaire-ligne {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    body.auth main {
+        margin: 1rem;
+        padding: 1.25rem;
+    }
+}
